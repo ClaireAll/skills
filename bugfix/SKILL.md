@@ -131,6 +131,8 @@ Run only after explicit commit approval.
 
 Run only after `submit`, `提交`, or equivalent delivery approval.
 
+When Claire explicitly requests PR creation and the verified Bitbucket destination host is `code.fineres.com`, her request authorizes a regular PR. Run `bkt pr create` without `--draft` and proceed without a separate PR-type confirmation. If Claire explicitly asks for a draft and the host cannot create one, get her approval before creating a regular PR.
+
 1. Recheck the original branch, recorded pre-Bug `HEAD`, active Bug change group or baseline-based isolation, intended files, protected changes, `git status`, and remote.
 2. Resolve the exact issue title and work item key; an explicit key wins, otherwise use `f-<numeric issue ID>`.
 3. Create or reuse the Commit-stage temporary worktree and dedicated `codex/bugfix/<work-item-key>` source branch. Apply and commit only the active Bug change group if present; otherwise transfer only the verified Bug paths or hunks relative to the recorded baseline.
