@@ -8,7 +8,7 @@
 | [akshare-data](akshare-data/SKILL.md) | 获取 A 股、国内 ETF 和基金数据，分析持仓与候选标的。 |
 | [archify](archify/SKILL.md) | 生成架构、流程、时序、数据流和状态图。 |
 | [bugfix](bugfix/SKILL.md) | 处理指定仓库的缺陷工单、修复与交付。 |
-| [claire-require](claire-require/SKILL.md) | 读取、澄清需求并整理验收条件。 |
+| [claire-require](claire-require/SKILL.md) | 理解产品文档、Figma 等需求材料，整理规则和待确认项。 |
 | [claire-test](claire-test/SKILL.md) | 对照需求审查源码或生成自查用例。 |
 | [codex-session-timeline](codex-session-timeline/SKILL.md) | 查询本地 Codex 会话与用量，生成时间线。 |
 | [feishu-doc-writer](feishu-doc-writer/SKILL.md) | 创建、更新和核验飞书文档或 Wiki。 |
@@ -16,6 +16,7 @@
 | [fixing-accessibility](fixing-accessibility/SKILL.md) | 审查和修复网页无障碍问题。 |
 | [fixing-motion-performance](fixing-motion-performance/SKILL.md) | 审查和优化动画性能。 |
 | [fx-ui](fx-ui/SKILL.md) | 处理指定项目的前端交互规则。 |
+| [grill-me](grill-me/SKILL.md) | 逐轮追问需求、方案或决策，整理已确认结论。 |
 | [human-writing](human-writing/SKILL.md) | 写作、改写和审查中文内容。 |
 | [i-have-adhd](i-have-adhd/SKILL.md) | 用行动优先的短步骤辅助日常规划与学习。 |
 | [i18n-helper](i18n-helper/SKILL.md) | 检查翻译键的使用、重复和遗漏。 |

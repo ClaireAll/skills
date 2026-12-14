@@ -20,7 +20,7 @@
     {"local": "claire-test", "source": "trailofbits/skills", "commit": "e4dd0bb5b15535f7c5a0834187dffba6ac37e4ff", "result": "Workflow, checker and resources match upstream; retained the local explicit-invocation setting."}
   ],
   "skills": {
-    "claire-require": {
+    "grill-me": {
       "updated_on": "2026-10-22",
       "sources": [
         {
@@ -50,7 +50,7 @@
           "license": "MIT",
           "license_path": "LICENSE",
           "status": "synced",
-          "applied": "Intent hypotheses, target users, success and binding constraints, explicit non-goals, source-backed observable acceptance conditions, and strict separate-turn review gates for clarification and authored requirements."
+          "applied": "Intent hypotheses, target users, success and binding constraints, source-backed observable acceptance conditions, and review of the assembled interview outcome."
         }
       ],
       "local_overrides": [
@@ -58,7 +58,7 @@
         "Only material decisions within the requested scope; no mandatory subagent per factual lookup.",
         "Read-only by default, no implicit BDD, code changes or document publishing.",
         "User selected strict mode B: proposed summary and later confirmed handoff are terminal turns; no automatic downstream tools even when later work was requested earlier.",
-        "Gate only active clarification or authored/revised requirement contracts; clear-source reading, extraction and already-confirmed direct review requests keep their existing routes.",
+        "The separate-turn review gate applies to the interview outcome. Clear-source reading and extraction remain with claire-require.",
         "No numerical confidence claims, forced PRD files, capability-map architecture, task planning, fixed performance targets or complete upstream lifecycle."
       ]
     },

@@ -34,7 +34,7 @@ When the user asks for a preview, use a deterministic HTML page simulation by de
 
 - 开始前确定源码目录、目标页面或本轮子模块、已有文档。沿用已明确的选择；关键范围缺失时只问缺失项，输出目录按「产物管理」确定。用户要求先询问时，先对齐范围再生成。
 - 默认逐块推进：主页与权限 → 卡片 → 配置面板 → 各动作；顺序依产品调整。本轮只完成用户指定块，不因“补齐”擅自生成整个产品。
-- **必用配合技能：** 源码与文档核对使用 `claire-require`；HTML 图表使用 `archify`。先读当前任务适用的技能入口，只读取当前流程需要的参考文件。若不可用，说明限制，复用现有 HTML 或原生 HTML/SVG，不声称通过缺失工具的验证。
+- **配合流程。** 核对源码与已有文档时，先用[需求材料读取模块](../claire-require/modules/read-feature-input/module.md)读取材料，再用[原有对照模块](../claire-require/modules/interaction-spec-sync/module.md)核对。HTML 图表使用 `archify`。若所需工具不可用，说明限制，复用现有 HTML 或原生 HTML/SVG，并如实报告验证范围。
 - 只读指定业务源码。为确定实际行为可追踪被调用的直接依赖和文案，不扫描无关旧版分支；若必须实质扩展范围，先说明并询问。
 - 分析、完整性询问是只读任务；用户要求新增或更新文档后才写文档。不要顺手修产品代码、提交或发布。
 
