@@ -9,11 +9,11 @@ Use this internal module as the memory gate around bug work. Read relevant histo
 ## Workflow
 
 1. Extract search terms from the bug report: repo name, package, route/page, component, API, error text, data key, visible symptom, and touched files.
-2. Search the unified `bug-fix.md` before editing code, then read `bug-memory-notes.md` for the entry format.
+2. Search the unified `bug-fix.md` before editing code and read matching entries.
 3. Summarize only relevant prior memories before debugging: symptom, root cause, fix, and reuse hint. If none are found, say none were found and continue.
 4. Diagnose and fix the bug using normal repo workflow and any repo-specific skills or memories.
 5. Verify the original symptom or failing test with fresh evidence.
-6. After verification, update the existing entry for the same bug or append one compact entry to `bug-fix.md` unless the user explicitly says not to record memory.
+6. After verification, if memory recording is authorized and the user has not opted out, read `bug-memory-notes.md` and update the same bug entry or append one compact entry to `bug-fix.md`.
 
 ## Hard Rules
 

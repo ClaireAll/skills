@@ -1,17 +1,19 @@
 ---
 name: bugfix
-description: Use when a task in D:\work\fv-web2 or D:\work\fx-data-web contains a Feishu Project issue/detail URL or work item key, or when fixing, investigating, reviewing, commenting on, committing, or delivering a bug in those repositories. Also use for writing, publishing, or updating their Chinese bug descriptions, Feishu comments, or bug-fix PR descriptions.
+description: Use when a task in D:\work\fv-web2 or D:\work\fx-data-web contains a Feishu Project issue/detail URL or work item key, or when fixing, investigating, reviewing, commenting on, committing, or delivering a bug in those repositories. Also use for writing, publishing, or updating their Chinese bug descriptions, Feishu comments, or bug-fix PR descriptions. Also use the Bitbucket Rules section for any PR mention in a repository under D:\work.
 ---
 
 # Bugfix
 
 Use this skill as the repository-specific Bug-fix conductor for `D:\work\fv-web2` and `D:\work\fx-data-web`.
 
+For PR-only tasks under D:\work, consult Bitbucket Rules first. Apply only the parts required for the requested operation. A PR mention alone grants no permission to write, publish, change a title, or start bug delivery.
+
 **变更隔离依赖：** `D:\Claire\chrome-plugin\change-groups` 插件支持 VS Code UI 和仓库 Git 目录中的 `change-groups.json` 文档协议。UI 或工具不可调用时，先读插件 `README.md` 和现有 JSON；只要文档协议可用，就用它创建分组并精确归组。仅当 UI/工具与文档协议都不可用时，才记录具体限制并回退到 Git 基线、精确路径和 hunk 对比。
 
 Fix and validate in the current checkout on its current branch. Keep Bug edits in a dedicated change group so existing and unrelated user changes remain separate and visible. If neither the plugin UI/tools nor its documented JSON protocol is usable, continue with the recorded dirty-file baseline and exact Bug diff; do not block the work or overwrite protected changes. Commit and deliver the Bug from a dedicated PR branch, then clean the Bug edits and change group, when present, from the original checkout after the PR is verified.
 
-**REQUIRED INTERNAL MODULE:** Read [the memory module](modules/memory/module.md) before diagnosis or code edits and follow its required diagnosis/verification dependencies; search existing history before edits and record only verified fixes. For Chinese bug descriptions, Feishu comments and bug-fix PR descriptions, read [the description module](modules/description/module.md) and its template before drafting; it retains the required `human-writing` rewrite step. Description-only requests do not authorize code edits or delivery.
+**REQUIRED INTERNAL MODULE:** Read [the memory module](modules/memory/module.md) before diagnosis or code edits and follow its required diagnosis/verification dependencies; search existing history before edits and record only verified fixes. For Chinese bug descriptions, Feishu comments and bug-fix PR descriptions, read [the description module](modules/description/module.md) before drafting; it retains the required `human-writing` rewrite step. Description-only requests do not authorize code edits or delivery.
 
 ## Immediate Issue-Link Gate
 
@@ -20,10 +22,12 @@ Run this gate before stage routing, other business skills, repository reads, mem
 When the latest user message introduces a primary Feishu Project `issue/detail` URL or exact work item key:
 
 1. Treat it as the current primary issue and call Feishu Project `get_workitem_brief` immediately.
-2. As soon as the exact work item `name` is returned, call `set_thread_title` with that exact name as the entire title. If that tool is unavailable, safely assign the exact title to the PowerShell variable `$taskTitle`, then run `rtk pwsh -NoProfile -File 'D:\Claire\tools\codex-thread-title\Set-CodexThreadTitle.ps1' -Name $taskTitle` when PowerShell 7 (`pwsh`) is available. Use Windows PowerShell only when `pwsh` is unavailable. Pass the title through the variable; do not interpolate it into executable command text. The script uses `CODEX_THREAD_ID` by default.
+2. As soon as the exact work item `name` is returned, update the current session title to that exact name as the entire title:
+   - **Antigravity** (when `ANTIGRAVITY_LS_ADDRESS`, `ANTIGRAVITY_CSRF_TOKEN`, and `ANTIGRAVITY_CONVERSATION_ID` are set): send a UTF-8 JSON `POST` to `http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/UpdateConversation` with headers `Content-Type: application/json; charset=utf-8`, `Connect-Protocol-Version: 1`, and `x-antigravity-csrf-token: $ANTIGRAVITY_CSRF_TOKEN`, and body `{"conversationId": "$ANTIGRAVITY_CONVERSATION_ID", "annotations": {"title": "<exact name>"}}` (build the JSON programmatically rather than interpolating raw title text into command syntax).
+   - **Other hosts (e.g., Codex)**: call `set_thread_title` with that exact name. If that tool is unavailable, safely assign the exact title to the PowerShell variable `$taskTitle`, then run `rtk pwsh -NoProfile -File 'D:\Claire\tools\codex-thread-title\Set-CodexThreadTitle.ps1' -Name $taskTitle` when PowerShell 7 (`pwsh`) is available. Use Windows PowerShell only when `pwsh` is unavailable. Pass the title through the variable; do not interpolate it into executable command text. The script uses `CODEX_THREAD_ID` by default.
 3. Do not add the key, URL, stage, action, repository, or an invented summary to the title.
 4. Repeat the gate for every distinct primary issue introduced later.
-5. Verify the rename. For the CLI fallback, require exit code `0` and success output containing the exact thread ID and title. On failure, inspect the error and retry once with the alternate available PowerShell host (`pwsh` or Windows PowerShell); do not repeat an invocation that failed with a parse or encoding error. If reading or renaming still fails, record the exact failure and continue without blocking the Bug work.
+5. Verify the rename. For Antigravity `ConversationService/UpdateConversation`, confirm exit code `0` and response `annotations.title` matches the exact target title. For the CLI fallback, require exit code `0` and success output containing the exact thread ID and title. On failure, inspect the error and retry once with the alternate available PowerShell host (`pwsh` or Windows PowerShell); do not repeat an invocation that failed with a parse or encoding error. If reading or renaming still fails, record the exact failure and continue without blocking the Bug work.
 6. Retain the work item key for the task: use an exact key supplied by the user; otherwise use `f-<numeric issue ID>` from the URL/id.
 
 ## Core Rules
@@ -145,14 +149,14 @@ When Claire explicitly requests PR creation and the verified Bitbucket destinati
 10. After verifying the PR, use the description module to publish one comment on the confirmed primary Feishu work item and read it back. Skip publishing if the user opted out. If Feishu blocks publishing or the result cannot be confirmed, retain the exact draft, report the blocker, and finish the independent PR cleanup.
 11. Only after PR verification succeeds, remove this Bug's edits from the original checkout through its change group when present. Without a group, revert only the verified Bug paths or hunks relative to the recorded baseline. Preserve every protected or unrelated hunk, then delete the change group if present.
 12. Remove the temporary delivery worktree and delete the local delivery branch after confirming the remote branch still backs the PR. Verify the original branch, `HEAD`, and protected changes match the pre-delivery state.
-13. Run the Runtime Cleanup Gate. Prefix the existing task title with `✅` without otherwise rewriting it, using the same native-tool-or-CLI fallback from the Immediate Issue-Link Gate.
+13. Run the Runtime Cleanup Gate. Prefix the existing task title with `✅` without otherwise rewriting it, using the same title-update method from the Immediate Issue-Link Gate.
 14. Report the commit, remote source branch, PR, reviewers, verification, and cleanup. Report the Feishu comment as published and verified, skipped by request, or pending with the specific blocker. If pending, provide the prepared comment and identify the remaining delivery step.
 
 If push, PR creation, or verification fails, keep the original Bug edits, change group when present, delivery worktree, and local branch for a safe retry; do not claim cleanup.
 
 ## Description Stage
 
-Read [the description module](modules/description/module.md) and its template before drafting; base the text on the issue context and the active change group's scoped diff, or the verified ungrouped Bug diff.
+Read [the description module](modules/description/module.md) before drafting. 飞书补充评论只写这次缺少的信息，别套完整模板，也别重复已有内容。 For a full bug description, use the issue context and the scoped diff.
 
 ## Bitbucket Rules
 

@@ -1,10 +1,16 @@
 # Bug Description Writer
 
-Use `template.txt` as the only output structure for Feishu bug comments and matching bug-fix PR descriptions. Facts control wording.
+Use `template.txt` for full bug descriptions, full Feishu bug comments, and matching bug-fix PR descriptions.
 
 **REQUIRED SUB-SKILL:** After the factual draft is complete, use `human-writing` in rewrite mode to make the Chinese read naturally. It may improve expression only; it must not add, remove, or reinterpret facts.
 
-## Final Output Contract
+## 飞书补充评论
+
+先看飞书工单正文和已有评论。只写这次需要补充或纠正的信息，直接用短段落或要点。别套完整模板，也别重复已有原因、改动、影响或验证结果。草拟、发布和更新补充评论都适用这条规则。
+
+补充评论沿用下文的 MCP 发布和核验流程。完整说明才使用下文的模板、来源提交和证据核对规则。
+
+## Full Description Output Contract
 
 Start every draft by copying the structure in `template.txt`. Do not draft headings from memory or borrow another bug/PR template.
 
@@ -92,7 +98,7 @@ Replace every recognized standalone item id found in a source commit or its cont
 | `REPORT-<id>` | `[REPORT-<id>](https://work.fineres.com/browse/REPORT-<id>)` |
 | `KERNEL-<id>` | `[KERNEL-<id>](https://work.fineres.com/browse/KERNEL-<id>)` |
 
-## Workflow
+## Full Description Workflow
 
 1. Collect evidence:
    - Issue symptom, confirmed root cause, repair approach, title, id, or URL when available.
